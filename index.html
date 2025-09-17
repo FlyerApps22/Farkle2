@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farkle – 2‑Player Offline</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Farkle</h1>
+    <button id="installBtn" class="secondary" hidden>Install</button>
+  </header>
+
+  <main>
+    <section class="scoreboard">
+      <div class="player" id="p0">
+        <div class="name" contenteditable="true" data-idx="0">Player 1</div>
+        <div class="score" id="score0">0</div>
+      </div>
+      <div class="player" id="p1">
+        <div class="name" contenteditable="true" data-idx="1">Player 2</div>
+        <div class="score" id="score1">0</div>
+      </div>
+    </section>
+
+    <section class="turn">
+      <div class="turn-info">
+        <div>Turn: <span id="turnName">Player 1</span></div>
+        <div class="unbanked">Unbanked: <span id="turnPoints">0</span></div>
+        <div class="msg" id="msg"></div>
+      </div>
+      <div class="dice-grid" id="diceGrid"></div>
+    </section>
+
+    <section class="controls">
+      <button id="rollBtn" class="primary">Roll</button>
+      <button id="scoreBtn">Set Aside</button>
+      <button id="bankBtn">Bank</button>
+      <button id="stealBtn" class="warn" title="Attempt to steal previous player's banked points">Steal</button>
+      <button id="passBtn" class="danger">Pass (Lose Unbanked)</button>
+    </section>
+
+    <section class="footer">
+      <label>Target score:
+        <input id="targetInput" type="number" value="10000" min="1000" step="500">
+      </label>
+      <button id="resetBtn" class="secondary">Reset Game</button>
+    </section>
+  </main>
+
+  <dialog id="winDialog">
+    <h2 id="winnerTitle">Winner!</h2>
+    <p>First to <span id="targetDisplay">10000</span> points.</p>
+    <form method="dialog">
+      <button id="newGameBtn" class="primary">New Game</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
